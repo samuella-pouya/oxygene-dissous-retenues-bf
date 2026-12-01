@@ -2,7 +2,7 @@ r"""
 Figures, tableaux et chiffres du chapitre 3 du mémoire.
 
 Produit :
-  - figures/fig3_*.pdf           : figures 3.1 à 3.7 ;
+  - figures/fig3_*.pdf           : figures 3.2 à 3.8 ;
   - tableaux/tab3_*.tex          : tableaux 3.3, 3.4, 3.5 et 3.8 (corps du tableau LaTeX) ;
   - tableaux/resultats_ch3.txt   : chiffres cités dans le texte (dont les tableaux 3.6 et 3.7).
 
@@ -142,7 +142,7 @@ def main(csv=pv.CSV_DEFAUT):
           f"  L*={Ls:.2f} mg/L ; O*={Os_:.2f} mg/L ; Lmax={Lmax:.2f} ; O_inf={Oinf:.2f}",
           f"  condition (éq. 2.38) : k2*Os={q['k2']*q['Os']:.2f} >= a*kd*Lmax={pv.A_STO*q['kd']*Lmax:.2f}"]
 
-    # Figure 3.1 et tableau 3.4 : ordre de convergence de RK4
+    # Figure 3.2 et tableau 3.4 : ordre de convergence de RK4
     Tc = 60.0
     dts = [1.0, 0.5, 0.25, 0.1, 0.05]
     err = []
@@ -169,7 +169,7 @@ def main(csv=pv.CSV_DEFAUT):
             fh.write(f"{fr(dt, 2) if dt < 1 else '1'} & ${mant.replace('.', '{,}')}\\times 10^{{{int(ex)}}}$ & {o} \\\\\n\\hline\n")
         fh.write("\\end{tabular}\n")
 
-    # Figure 3.2 : scénario de référence
+    # Figure 3.3 : scénario de référence
     t, X = rk4_constant(q, pv.X0, 60, 0.02)
     fig, axs = plt.subplots(3, 1, figsize=(6, 6.2), sharex=True)
     for ax, k, nom, eq in zip(axs, range(3), ["$O$ (mg/L)", "$L$ (mg/L)", "$A$ (mg/L)"], [Os_, Ls, A0]):
@@ -206,7 +206,7 @@ def main(csv=pv.CSV_DEFAUT):
         for m_, v in vals.items():
             R.append(f"    {nom:22s} {m_:5s} observé {v:.2f} | simulé {mens.loc[m_, 'O']:.2f}")
 
-    # Figure 3.3 : O sur un an
+    # Figure 3.4 : O sur un an
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
     bb, _ = decor_saisons(ax, 9.2)
     ax.plot(res.jour, res.O, "-", color=COL["O"], lw=1.8, label="$O$ simulé")
@@ -219,14 +219,14 @@ def main(csv=pv.CSV_DEFAUT):
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, frameon=False)
     fig.savefig(f"{figs}/fig3_cycle_O.pdf"); plt.close(fig)
 
-    # Figure 3.4 : L et A sur un an
+    # Figure 3.5 : L et A sur un an
     fig, axs = plt.subplots(2, 1, figsize=(6.4, 4.6), sharex=True)
     for ax, col, nom, ym in zip(axs, ["L", "A"], ["$L$ (mg/L)", "$A$ (mg/L)"], [7.5, 3.3]):
         decor_saisons(ax, ym); ax.plot(res.jour, res[col], "-", color=COL[col], lw=1.6)
         ax.set_ylim(0, ym); ax.set_ylabel(nom); ax.yaxis.set_major_formatter(VIRG)
     fig.savefig(f"{figs}/fig3_cycle_LA.pdf"); plt.close(fig)
 
-    # Figure 3.5 : rôle de mu - m (référence)
+    # Figure 3.6 : rôle de mu - m (référence)
     fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.9))
     R += ["", "EFFET DE mu - m (référence, 90 j)"]
     for k, dm in enumerate([-0.01, 0.0, 0.01]):
@@ -242,7 +242,7 @@ def main(csv=pv.CSV_DEFAUT):
     axs[0].legend()
     fig.tight_layout(); fig.savefig(f"{figs}/fig3_mu_m.pdf"); plt.close(fig)
 
-    # Figure 3.7 : intensité de l'impulsion de lessivage
+    # Figure 3.8 : intensité de l'impulsion de lessivage
     fig, ax = plt.subplots(figsize=(6.2, 3.4))
     R += ["", "EFFET DE L'IMPULSION DE LESSIVAGE (pic de I_L)"]
     for k, pic in enumerate([0.0, 0.4, 0.8, 1.2, 1.6]):
@@ -258,7 +258,7 @@ def main(csv=pv.CSV_DEFAUT):
     ax.set_ylim(0, 8); ax.set_ylabel("$O$ (mg/L)"); ax.yaxis.set_major_formatter(VIRG); ax.legend(loc="lower right")
     fig.savefig(f"{figs}/fig3_impulsion.pdf"); plt.close(fig)
 
-    # Tableau 3.8 et figure 3.6 : sensibilité (+/- 20 %, T +/- 2 °C)
+    # Tableau 3.8 et figure 3.7 : sensibilité (+/- 20 %, T +/- 2 °C)
     def variante(fn):
         PP = {s: dict(P[s]) for s in SAISONS}; extra = {}
         fn(PP, extra)

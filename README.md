@@ -60,13 +60,13 @@ Durée d'exécution : environ 30 secondes.
 
 | Fichier | Mémoire |
 |---|---|
-| `figures/fig3_convergence.pdf` | Figure 3.1 : erreur de RK4 en fonction du pas de temps |
-| `figures/fig3_reference.pdf` | Figure 3.2 : scénario de référence |
-| `figures/fig3_cycle_O.pdf` | Figure 3.3 : oxygène dissous sur un cycle annuel |
-| `figures/fig3_cycle_LA.pdf` | Figure 3.4 : $L$ et $A$ sur un cycle annuel |
-| `figures/fig3_mu_m.pdf` | Figure 3.5 : rôle de $\mu - m$ |
-| `figures/fig3_sensibilite_k2_T.pdf` | Figure 3.6 : sensibilité à $k_2$ et à la température |
-| `figures/fig3_impulsion.pdf` | Figure 3.7 : intensité de l'impulsion du premier lessivage |
+| `figures/fig3_convergence.pdf` | Figure 3.2 : erreur de RK4 en fonction du pas de temps |
+| `figures/fig3_reference.pdf` | Figure 3.3 : scénario de référence |
+| `figures/fig3_cycle_O.pdf` | Figure 3.4 : oxygène dissous sur un cycle annuel |
+| `figures/fig3_cycle_LA.pdf` | Figure 3.5 : $L$ et $A$ sur un cycle annuel |
+| `figures/fig3_mu_m.pdf` | Figure 3.6 : rôle de $\mu - m$ |
+| `figures/fig3_sensibilite_k2_T.pdf` | Figure 3.7 : sensibilité à $k_2$ et à la température |
+| `figures/fig3_impulsion.pdf` | Figure 3.8 : intensité de l'impulsion du premier lessivage |
 | `tableaux/tab3_saisons.tex` | Tableau 3.3 : paramètres des scénarios saisonniers |
 | `tableaux/tab3_convergence.tex` | Tableau 3.4 : erreur maximale de RK4 |
 | `tableaux/tab3_minima.tex` | Tableau 3.5 : valeurs minimales sur un cycle annuel |
