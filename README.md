@@ -2,7 +2,7 @@
 
 Scripts de simulation du mémoire de Master :
 
-> **Modélisation mathématique et simulation numérique de la dynamique saisonnière de l'oxygène dissous dans les retenues d'eau au Burkina Faso**
+> **Modélisation mathématique et simulation numérique de la dynamique saisonnière de l'oxygène dissous dans les retenues d'eau au Burkina Faso : application au barrage n° 3 de Ouagadougou**
 
 Samuelle Pamela POUYA. Master de mathématiques appliquées, Université Joseph KI-ZERBO, Centre Universitaire de Kaya, 2025–2026.
 
